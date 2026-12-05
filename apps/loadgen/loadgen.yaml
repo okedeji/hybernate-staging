@@ -19,7 +19,10 @@ spec:
   jobTemplate:
     spec:
       backoffLimit: 0
-      activeDeadlineSeconds: 285
+      # The loop starts its last round before 270s and may sleep 11s after
+      # it, and the pod's start counts too, so 285s marked a few good runs
+      # Failed. 295s still ends each job before the next one, 5 minutes on.
+      activeDeadlineSeconds: 295
       template:
         spec:
           restartPolicy: Never
